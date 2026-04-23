@@ -1,1 +1,9 @@
-<h1>Hola Cursor - Desde Agents IA</h1>
+<main>
+    <h1>{{ title() }}</h1>
+    <p>Bienvenido, {{ estudiante() }}</p>
+    <p>Año académico: {{ anio() }}</p>
+    <p>{{ nombreCompleto() }}</p>
+    <p>¿Es mayor de edad?: {{ anio() >= 2026 ? 'Sí' : 'No' }}</p>
+  </main>
+  
+  <router-outlet />

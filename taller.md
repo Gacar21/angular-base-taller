@@ -5,7 +5,7 @@
 > **Tecnología:** Angular `21.2.7` (standalone components, signals, nuevo control flow `@for` / `@if`)
 > **Duración estimada:** 2 sesiones (≈ 4 horas)
 > **Modalidad:** Práctico guiado + entrega individual vía Pull Request
-> **Autor docente:** _ing. Alfonso Chermes_
+> **Autor docente:** _ing. Gabriel Carrillo_
 
 ---
 
