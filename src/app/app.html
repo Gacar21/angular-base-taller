@@ -4,6 +4,41 @@
     <p>Año académico: {{ anio() }}</p>
     <p>{{ nombreCompleto() }}</p>
     <p>¿Es mayor de edad?: {{ anio() >= 2026 ? 'Sí' : 'No' }}</p>
+
+    <img [src]="logoUrl()" [alt]="'Logo de ' + title()" width="120">
+
+    <button [disabled]="deshabilitado()">
+      Este botón está {{ deshabilitado() ? 'bloqueado' : 'activo' }}
+    </button>
+    
+    <div [style.color]="deshabilitado() ? 'gray' : 'green'"
+         [class.activo]="!deshabilitado()">
+      Estado visual dinámico
+    </div>
+    <section>
+        <h2>Contador: {{ contador() }}</h2>
+        <button (click)="incrementar()">➕ Sumar</button>
+        <button (click)="decrementar()">➖ Restar</button>
+        <button (click)="reiniciar()">🔄 Reiniciar</button>
+        <button (click)="toggleBoton()">Alternar botón deshabilitado</button>
+      </section>
+      <section>
+        <h2>Two-Way Binding</h2>
+        <label>
+          Escribe tu nombre:
+          <input type="text" [(ngModel)]="nombreUsuario" name="nombre">
+        </label>
+        <p>Hola, <strong>{{ nombreUsuario || '(escribe algo...)' }}</strong></p>
+      </section>
+      <section [class.resaltado]="contador() > 5">
+        <h2>Resumen</h2>
+        <p>Usuario: {{ nombreUsuario }}</p>
+        <p>Clicks totales: {{ contador() }}</p>
+        <button [disabled]="!nombreUsuario"
+                (click)="incrementar()">
+          Registrar click
+        </button>
+      </section>
   </main>
   
   <router-outlet />
