@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { FichaEstudianteComponent } from './ficha-estudiante/ficha-estudiante';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FormsModule],
+  imports: [RouterOutlet, FormsModule, FichaEstudianteComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -16,6 +17,11 @@ export class App {
   protected readonly deshabilitado = signal(true);
   protected readonly contador = signal(0);
   protected nombreUsuario = '';
+  protected fichaColor = '#fffff';
+
+  actualizarColor(color: string): void {
+    this.fichaColor = color;
+  }
 
   nombreCompleto(): string {
     return `${this.estudiante()} — Unipaz ${this.anio()}`;

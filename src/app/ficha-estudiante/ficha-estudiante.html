@@ -1,1 +1,77 @@
-<p>ficha-estudiante works!</p>
+<div class="ficha-container">
+    <img src="images.png" alt="Logo Unipaz" class="logo">
+    <h2>Ficha Interactiva del Estudiante Unipaz</h2>
+  
+    <section class="formulario">
+      <h3>Datos del Estudiante</h3>
+  
+      <label>
+        Nombre completo:
+        <input type="text" [(ngModel)]="nombre" name="nombre">
+      </label>
+  
+      <label>
+        Código estudiantil:
+        <input type="number" [(ngModel)]="codigo" name="codigo">
+      </label>
+  
+      <label>
+        Programa académico:
+        <select [(ngModel)]="programa" name="programa">
+          <option value="">-- Selecciona --</option>
+          <option value="PBC">PBC</option>
+          <option value="Ing. Sistemas">Ing. Sistemas</option>
+          <option value="Ing. Ambiental">Ing. Ambiental</option>
+          <option value="Derecho">Derecho</option>
+        </select>
+      </label>
+  
+      <label>
+        Semestre (1-10):
+        <input type="number" [(ngModel)]="semestre" name="semestre" min="1" max="10">
+      </label>
+  
+      <label>
+        Correo:
+        <input type="email" [(ngModel)]="correo" name="correo">
+      </label>
+  
+      <label>
+        ¿Beca Icetex?
+        <input type="checkbox" [(ngModel)]="tieneBeca" name="tieneBeca">
+      </label>
+  
+      <label>
+        Color favorito:
+        <input type="color" [(ngModel)]="colorFavorito" name="colorFavorito">
+      </label>
+  
+      <div class="botones">
+        <button [disabled]="!nombre || !correo" (click)="guardar()">
+          Guardar
+        </button>
+        <button (click)="limpiar()">
+          Limpiar
+        </button>
+      </div>
+    </section>
+  
+    @if (nombre) {
+      <section class="vista-previa"
+               [class.semestre-avanzado-fondo]="semestre >= 7">
+        <h3>Vista Previa</h3>
+  
+        <p>Hola, {{ nombre }}, estudiante de {{ programa || '(sin programa)' }} — Unipaz</p>
+        <p>Código: {{ codigo || '(sin código)' }}</p>
+        <p>Semestre: {{ semestre }}</p>
+        <p>Beca Icetex: {{ tieneBeca ? 'Sí' : 'No' }}</p>
+  
+        <p>Correo: {{ correo }} {{ correoValido() ? '✓' : '✗' }}</p>
+  
+        <p>Estado: {{ mensajeEstado() }}</p>
+        <p>Veces guardado: {{ contadorGuardados() }}</p>
+  
+        <p>{{ semestre >= 7 ? 'Semestre avanzado' : 'Semestre inicial' }}</p>
+      </section>
+    }
+  </div>
